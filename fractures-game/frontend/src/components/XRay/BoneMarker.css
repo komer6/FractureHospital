@@ -1,0 +1,47 @@
+.bone-marker-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.marker-title {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  color: #ffd700;
+}
+
+.bone-wrapper {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.bone-svg {
+  width: 100%;
+  display: block;
+}
+
+.bone-svg.active {
+  cursor: crosshair;
+}
+
+.bone-svg.disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.marker-hint {
+  margin-top: 12px;
+  color: #a0aec0;
+  font-size: 0.9rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

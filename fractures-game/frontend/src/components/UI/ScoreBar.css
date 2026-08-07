@@ -1,0 +1,79 @@
+.score-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.score-section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.score-label {
+  font-size: 1.2rem;
+}
+
+.score-value {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #ffd700;
+  min-width: 50px;
+}
+
+.round-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.round-badge {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+.difficulty-badge {
+  background: rgba(128, 90, 213, 0.3);
+  border: 1px solid rgba(128, 90, 213, 0.5);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  color: #d6bcfa;
+  font-weight: bold;
+}
+
+.strikes-section {
+  display: flex;
+  gap: 4px;
+}
+
+.heart {
+  font-size: 1.2rem;
+  transition: all 0.3s;
+}
+
+.heart.dead {
+  opacity: 0.5;
+  transform: scale(0.8);
+}
+
+.heart.alive {
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
