@@ -1,9 +1,11 @@
 import { FC, useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import HospitalLobby from '../Hospital/HospitalLobby';
 import XRayDisplay from '../XRay/XRayDisplay';
 import BoneMarker from '../XRay/BoneMarker';
 import Patient from '../Patient/Patient';
 import ComparisonGame from '../Comparison/ComparisonGame';
+import DoctorAvatar from '../Doctor/DoctorAvatar';
 import ScoreBar from '../UI/ScoreBar';
 import GameOver from '../UI/GameOver';
 import { generateLevel, checkAnswer, generateComparison, checkComparison } from '../../services/api';
@@ -11,6 +13,14 @@ import { Level, ComparisonLevel, Scenario, GamePhase } from '../../types';
 import './GameContainer.css';
 
 const MAX_STRIKES = 5;
+
+const pageVariants = {
+  initial: { opacity: 0, y: 20, scale: 0.98 },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  exit: { opacity: 0, y: -20, scale: 0.98 },
+};
+
+const pageTransition = { duration: 0.35, ease: [0.4, 0, 0.2, 1] as const };
 
 const GameContainer: FC = () => {
   const [scenario, setScenario] = useState<Scenario>('marking');
@@ -233,34 +243,43 @@ const GameContainer: FC = () => {
       <div className="game-container">
         <ScoreBar score={score} strikes={strikes} maxStrikes={MAX_STRIKES} difficulty={difficulty} round={roundNumber} />
 
-        {phase === 'lobby' && (
-          <HospitalLobby
-            onStart={handleStartLevel}
-            patientName={lobbyPatientName}
-            levelNumber={roundNumber + 1}
-          />
-        )}
+        <AnimatePresence mode="wait">
+          {phase === 'lobby' && (
+            <motion.div key="comp-lobby" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition}>
+              <HospitalLobby
+                onStart={handleStartLevel}
+                patientName={lobbyPatientName}
+                levelNumber={roundNumber + 1}
+              />
+            </motion.div>
+          )}
 
-        {(phase === 'marking' || phase === 'feedback') && (
-          <div className="comparison-wrapper">
-            <ComparisonGame
-              patientA={comparisonLevel.patient_a}
-              patientB={comparisonLevel.patient_b}
-              onChoose={handleComparisonChoice}
-              disabled={phase === 'feedback'}
-              result={comparisonResult}
-              playerChoice={playerChoice}
-            />
+          {(phase === 'marking' || phase === 'feedback') && (
+            <motion.div key="comp-game" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition}>
+              <div className={`comparison-wrapper ${phase === 'feedback' ? (isCorrect ? 'feedback-correct-flash' : 'feedback-wrong-flash') : ''}`}>
+                <div className="comparison-doctor">
+                  <DoctorAvatar mood={phase === 'feedback' ? (isCorrect ? 'correct' : 'wrong') : 'neutral'} size="medium" />
+                </div>
+                <ComparisonGame
+                  patientA={comparisonLevel.patient_a}
+                  patientB={comparisonLevel.patient_b}
+                  onChoose={handleComparisonChoice}
+                  disabled={phase === 'feedback'}
+                  result={comparisonResult}
+                  playerChoice={playerChoice}
+                />
 
-            {phase === 'feedback' && (
-              <div className="feedback-actions">
-                <button className="next-btn" onClick={handleNextRound}>
-                  {isGameOver ? '💀 Game Over...' : '➡️ Next Patient'}
-                </button>
+                {phase === 'feedback' && (
+                  <div className="feedback-actions">
+                    <button className="next-btn" onClick={handleNextRound}>
+                      {isGameOver ? '💀 Game Over...' : '➡️ Next Patient'}
+                    </button>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     );
   }
@@ -272,48 +291,59 @@ const GameContainer: FC = () => {
     <div className="game-container">
       <ScoreBar score={score} strikes={strikes} maxStrikes={MAX_STRIKES} difficulty={difficulty} round={roundNumber} />
 
-      {phase === 'lobby' && (
-        <HospitalLobby
-          onStart={handleStartLevel}
-          patientName={currentLevel.patient_name}
-          levelNumber={roundNumber + 1}
-        />
-      )}
+      <AnimatePresence mode="wait">
+        {phase === 'lobby' && (
+          <motion.div key="lobby" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition}>
+            <HospitalLobby
+              onStart={handleStartLevel}
+              patientName={currentLevel.patient_name}
+              levelNumber={roundNumber + 1}
+            />
+          </motion.div>
+        )}
 
-      {phase === 'xray' && (
-        <XRayDisplay
-          fractionNumerator={currentLevel.fraction_numerator}
-          fractionDenominator={currentLevel.fraction_denominator}
-          description={currentLevel.description}
-          hint={currentLevel.hint}
-          onReady={handleReadyToMark}
-        />
-      )}
+        {phase === 'xray' && (
+          <motion.div key="xray" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition}>
+            <XRayDisplay
+              fractionNumerator={currentLevel.fraction_numerator}
+              fractionDenominator={currentLevel.fraction_denominator}
+              description={currentLevel.description}
+              hint={currentLevel.hint}
+              onReady={handleReadyToMark}
+            />
+          </motion.div>
+        )}
 
-      {(phase === 'marking' || phase === 'feedback') && (
-        <div className="marking-scene">
-          <div className="marking-layout">
-            <div className="bone-section">
-              <BoneMarker
-                onMark={handleMark}
-                disabled={phase === 'feedback'}
-                markedPosition={markedPosition}
-                correctPosition={correctPosition}
-                isCorrect={isCorrect}
-                fractionNumerator={currentLevel.fraction_numerator}
-                fractionDenominator={currentLevel.fraction_denominator}
-              />
-            </div>
-            <div className="patient-section">
-              <Patient
-                name={currentLevel.patient_name}
-                state={
-                  phase === 'marking' ? 'waiting' :
-                  isCorrect ? 'celebrating' : 'crying'
-                }
-              />
-            </div>
-          </div>
+        {(phase === 'marking' || phase === 'feedback') && (
+          <motion.div key="marking" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition}>
+            <div className={`marking-scene ${phase === 'feedback' ? (isCorrect ? 'feedback-correct-flash' : 'feedback-wrong-flash') : ''}`}>
+              <div className="marking-layout">
+                <div className="bone-section">
+                  <BoneMarker
+                    onMark={handleMark}
+                    disabled={phase === 'feedback'}
+                    markedPosition={markedPosition}
+                    correctPosition={correctPosition}
+                    isCorrect={isCorrect}
+                    fractionNumerator={currentLevel.fraction_numerator}
+                    fractionDenominator={currentLevel.fraction_denominator}
+                  />
+                </div>
+                <div className="characters-row">
+                  <div className="patient-section">
+                    <Patient
+                      name={currentLevel.patient_name}
+                      state={
+                        phase === 'marking' ? 'waiting' :
+                        isCorrect ? 'celebrating' : 'crying'
+                      }
+                    />
+                  </div>
+                  <div className="doctor-section">
+                    <DoctorAvatar mood={phase === 'feedback' ? (isCorrect ? 'correct' : 'wrong') : 'neutral'} size="medium" />
+                  </div>
+                </div>
+              </div>
 
           {phase === 'feedback' && (
             <div className="feedback-actions">
@@ -343,7 +373,9 @@ const GameContainer: FC = () => {
             </div>
           )}
         </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

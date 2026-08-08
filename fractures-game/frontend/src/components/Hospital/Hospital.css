@@ -1,29 +1,118 @@
 .hospital-lobby {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  overflow: hidden;
+}
+
+.hospital-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hospital-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7) saturate(0.9);
+}
+
+/* Drifting clouds */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  filter: blur(8px);
+}
+
+.cloud-1 {
+  width: 180px;
+  height: 40px;
+  top: 8%;
+  left: -180px;
+  animation: driftCloud 25s linear infinite;
+}
+
+.cloud-2 {
+  width: 140px;
+  height: 30px;
+  top: 15%;
+  left: -140px;
+  animation: driftCloud 35s linear infinite 8s;
+}
+
+.cloud-3 {
+  width: 200px;
+  height: 35px;
+  top: 5%;
+  left: -200px;
+  animation: driftCloud 30s linear infinite 15s;
+}
+
+@keyframes driftCloud {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 250px)); }
+}
+
+.lobby-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 20px;
+  padding-left: 300px;
+  animation: fadeSlideUp 0.6s ease-out;
 }
 
-.hospital-building {
-  width: 100%;
-  max-width: 400px;
-  margin-bottom: 20px;
+.lobby-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  margin-top: 10px;
 }
 
-.hospital-svg {
-  width: 100%;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+.lobby-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
 }
 
 .lobby-title {
-  font-size: 2rem;
-  margin-bottom: 20px;
+  font-size: 3rem;
+  margin-bottom: 16px;
   text-align: center;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+  color: white;
+}
+
+
+
+.doctor-speech {
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 12px 22px;
+  border-radius: 14px;
+  font-size: 1.3rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: speechPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+.doctor-speech::before {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid rgba(255, 255, 255, 0.95);
 }
 
 .lobby-info {
@@ -43,19 +132,21 @@
 
 .patient-card-header {
   background: rgba(255, 255, 255, 0.2);
-  padding: 10px 16px;
+  padding: 12px 18px;
   font-weight: bold;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
+  color: white;
 }
 
 .patient-card-body {
-  padding: 16px;
+  padding: 18px;
   text-align: left;
+  color: #f0f0f0;
 }
 
 .patient-card-body p {
-  margin: 8px 0;
-  font-size: 1rem;
+  margin: 10px 0;
+  font-size: 1.2rem;
 }
 
 .start-btn {
@@ -79,4 +170,14 @@
 
 .start-btn:active {
   transform: translateY(0);
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes speechPop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
 }
