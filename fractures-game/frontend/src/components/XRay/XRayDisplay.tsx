@@ -12,6 +12,15 @@ interface Props {
 const XRayDisplay: FC<Props> = ({ fractionNumerator, fractionDenominator, description, hint, onReady }) => {
   return (
     <div className="xray-scene">
+      {/* Ambient floating dust particles */}
+      <div className="xray-particles">
+        <span className="particle p1"></span>
+        <span className="particle p2"></span>
+        <span className="particle p3"></span>
+        <span className="particle p4"></span>
+        <span className="particle p5"></span>
+      </div>
+
       <div className="xray-monitor">
         <div className="monitor-frame">
           <div className="monitor-header">
@@ -41,7 +50,7 @@ const XRayDisplay: FC<Props> = ({ fractionNumerator, fractionDenominator, descri
                 ⚠ FRACTURE DETECTED
               </text>
 
-              {/* X-ray scan lines effect */}
+              {/* X-ray scan lines effect - animated */}
               {[...Array(8)].map((_, i) => (
                 <line
                   key={i}
@@ -52,6 +61,8 @@ const XRayDisplay: FC<Props> = ({ fractionNumerator, fractionDenominator, descri
                   stroke="#1a4a7a"
                   strokeWidth="0.5"
                   opacity="0.3"
+                  className="scan-line"
+                  style={{ animationDelay: `${i * 0.2}s` }}
                 />
               ))}
             </svg>

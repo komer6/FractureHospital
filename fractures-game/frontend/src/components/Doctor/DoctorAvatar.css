@@ -1,0 +1,60 @@
+.doctor-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.doctor-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+/* Sizes */
+.doctor-small {
+  width: 50px;
+  height: 50px;
+}
+
+.doctor-medium {
+  width: 350px;
+  height: 350px;
+}
+
+.doctor-large {
+  width: 850px;
+  height: 850px;
+}
+
+/* Idle animation for neutral */
+.doctor-neutral img {
+  animation: doctorBreathe 3s ease-in-out infinite;
+}
+
+/* Celebratory bounce for correct */
+.doctor-correct img {
+  animation: doctorCelebrate 0.5s ease-in-out 3;
+}
+
+/* Worried shake for wrong */
+.doctor-wrong img {
+  animation: doctorWorry 0.4s ease-in-out 3;
+}
+
+@keyframes doctorBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes doctorCelebrate {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+
+@keyframes doctorWorry {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
